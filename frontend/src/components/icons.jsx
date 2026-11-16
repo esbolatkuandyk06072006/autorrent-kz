@@ -96,26 +96,156 @@ export const IconAdmin = (p) => (
 
 /* ---------- Шапка: логотип, тема, меню ---------- */
 
-/** Фирменный минималистичный логотип: монограмма «A» в щитке-скруглении. */
+/**
+ * Фирменный аватар AutoRent KZ: белый круглый медальон — бирюзово-синее
+ * кольцо-орбита, за которым поднимаются снежные вершины; горная дорога
+ * огранённой лентой образует букву «A», у подножия — техника парка:
+ * внедорожник с запаской, грузовик-фургон и экскаватор со стрелой.
+ * Палитра: глубокий синий, бирюза, белый. Читается и в 30px, и в 120px.
+ */
 export const BrandMark = ({ size = 30 }) => (
-  <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
+  <svg width={size} height={size} viewBox="0 0 120 120" aria-hidden="true">
     <defs>
-      <linearGradient id="brand-g" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stopColor="#60a5fa" />
-        <stop offset="1" stopColor="#2563eb" />
+      {/* Кольцо-орбита: бирюза → небесный → глубокий синий. */}
+      <linearGradient id="bm-ring" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="#2dd4bf" />
+        <stop offset="0.55" stopColor="#38bdf8" />
+        <stop offset="1" stopColor="#1d4ed8" />
       </linearGradient>
     </defs>
-    <rect x="1.5" y="1.5" width="29" height="29" rx="9" fill="url(#brand-g)" />
+
+    {/* Белый диск-медальон с тонкой кромкой для светлых тем. */}
+    <circle cx="60" cy="60" r="56" fill="#fff" />
+    <circle cx="60" cy="60" r="56" fill="none" stroke="#d9e4f0" strokeWidth="1.6" />
+
+    {/* Кольцо-орбита за горами. */}
+    <circle cx="60" cy="60" r="33" fill="none" stroke="url(#bm-ring)" strokeWidth="7.5" />
+
+    {/* Горы: дальние склоны светлее, главная вершина — глубокий синий. */}
+    <path d="M22 70 38 32 54 70 Z" fill="#2b62ad" />
+    <path d="M66 70 82 34 98 70 Z" fill="#2b62ad" />
+    <path d="M40 68 60 12 80 68 Z" fill="#123a6e" />
+    <path d="M55.6 20.4 60 12 64.4 20.4 62.2 18.4 60 21.4 57.8 18.4 Z" fill="#fff" />
+    <path d="M34.6 36.6 38 32 41.4 36.6 39.4 34.8 38 37.4 36.6 34.8 Z" fill="#fff" />
+    <path d="M78.6 38.6 82 34 85.4 38.6 83.4 36.8 82 39.4 80.6 36.8 Z" fill="#fff" />
+
+    {/* Дорога-«A»: огранённая лента поднимается к перевалу и спускается. */}
     <path
-      d="M9 23.5 16 8l7 15.5"
+      d="M28 76 60 40 92 76"
       fill="none"
-      stroke="#fff"
-      strokeWidth="2.6"
+      stroke="#123a6e"
+      strokeWidth="15"
       strokeLinecap="round"
       strokeLinejoin="round"
     />
-    <path d="M12.4 18.2h7.2" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" />
-    <circle cx="16" cy="26" r="1.4" fill="#fff" opacity="0.85" />
+    <path
+      d="M28 76 60 40 92 76"
+      fill="none"
+      stroke="#fff"
+      strokeWidth="11"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M33 70 60 42 87 70"
+      fill="none"
+      stroke="#123a6e"
+      strokeWidth="1.8"
+      strokeDasharray="4 4.6"
+      strokeLinecap="round"
+    />
+    {/* Перекладина «A» — пунктир пути через перевал. */}
+    <path
+      d="M44 60 H76"
+      fill="none"
+      stroke="#123a6e"
+      strokeWidth="1.8"
+      strokeDasharray="4 4.6"
+      strokeLinecap="round"
+    />
+
+    {/* Чистая «земля» под техникой — прячет нижнюю дугу кольца. */}
+    <path d="M20 88 H100 V96 H20 Z" fill="#fff" />
+
+    {/* Мягкие тени под колёсами. */}
+    <ellipse cx="30" cy="91.5" rx="15" ry="2" fill="#123a6e" opacity="0.08" />
+    <ellipse cx="67" cy="91.5" rx="17" ry="2" fill="#123a6e" opacity="0.08" />
+    <ellipse cx="97" cy="91.5" rx="12" ry="2" fill="#123a6e" opacity="0.08" />
+
+    {/* Внедорожник с запаской — легковой сегмент. */}
+    <path
+      d="M14 90 V77.5 Q14 74.8 16.8 74 L23.5 72.5 L26.6 64.6 Q27.5 62.8 29.8 62.8 H37.8 Q40 62.8 41 64.7 L43.6 72 L44 73 V90 Z"
+      fill="#fff"
+      stroke="#123a6e"
+      strokeWidth="2"
+      strokeLinejoin="round"
+    />
+    <path d="M27.8 64.6 H37.5 L40.4 70.8 H24 Z" fill="#123a6e" />
+    <path d="M27 61.4 H38" fill="none" stroke="#123a6e" strokeWidth="1.8" strokeLinecap="round" />
+    <path d="M28.5 61.6 V62.8 M36.5 61.6 V62.8" fill="none" stroke="#123a6e" strokeWidth="1.6" />
+    <circle cx="43.5" cy="74.5" r="3.8" fill="#fff" stroke="#123a6e" strokeWidth="1.8" />
+    <circle cx="24" cy="90" r="4.6" fill="#0e2a54" />
+    <circle cx="24" cy="90" r="1.6" fill="#fff" />
+    <circle cx="40" cy="90" r="4.6" fill="#0e2a54" />
+    <circle cx="40" cy="90" r="1.6" fill="#fff" />
+
+    {/* Грузовик-фургон (кабина над двигателем) — коммерческий сегмент. */}
+    <path
+      d="M62 90 V60 Q62 58 64 58 H82 Q84 58 84 60 V90 Z"
+      fill="#fff"
+      stroke="#123a6e"
+      strokeWidth="2"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M50 90 V70.5 Q50 68.5 52 68.5 H59.5 Q61.5 68.5 61.5 70.5 V90 Z"
+      fill="#fff"
+      stroke="#123a6e"
+      strokeWidth="2"
+      strokeLinejoin="round"
+    />
+    <path d="M52.8 70.8 H58.7 V76.2 H52.8 Z" fill="#123a6e" />
+    <circle cx="55" cy="90" r="4.6" fill="#0e2a54" />
+    <circle cx="55" cy="90" r="1.6" fill="#fff" />
+    <circle cx="76" cy="90" r="4.6" fill="#0e2a54" />
+    <circle cx="76" cy="90" r="1.6" fill="#fff" />
+
+    {/* Экскаватор со стрелой — спецтехника. */}
+    <path
+      d="M88 90 V85 Q88 83 90 83 H102 Q104 83 104 85 V90 Z"
+      fill="#fff"
+      stroke="#123a6e"
+      strokeWidth="2"
+      strokeLinejoin="round"
+    />
+    <circle cx="92" cy="86.5" r="1.5" fill="#123a6e" />
+    <circle cx="96.5" cy="86.5" r="1.5" fill="#123a6e" />
+    <circle cx="100.5" cy="86.5" r="1.5" fill="#123a6e" />
+    <path
+      d="M94 83 V74 Q94 72 96 72 H100 Q102 72 102 74 V83 Z"
+      fill="#fff"
+      stroke="#123a6e"
+      strokeWidth="1.8"
+      strokeLinejoin="round"
+    />
+    {/* Стрела: тёмная огранка + белая сердцевина. */}
+    <path
+      d="M99 71.5 108 56 104 63.5"
+      fill="none"
+      stroke="#123a6e"
+      strokeWidth="6.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M99 71.5 108 56 104 63.5"
+      fill="none"
+      stroke="#fff"
+      strokeWidth="3.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path d="M102 62.5 107.6 61.5 108.6 66.8 103.2 67.6 Z" fill="#123a6e" />
   </svg>
 )
 

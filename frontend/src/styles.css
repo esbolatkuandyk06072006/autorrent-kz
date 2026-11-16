@@ -5161,3 +5161,37 @@ body.wizard-open {
   background: var(--success-soft);
   color: var(--success);
 }
+
+/* ===================== Фирменный бейдж-аватар ===================== */
+/* Логотип-бейдж: мягкая тень отделяет его от фона шапки и панелей. */
+.brand svg,
+.auth-brand svg,
+.onboarding-brand svg {
+  filter: drop-shadow(0 2px 6px rgba(8, 18, 40, 0.35));
+  border-radius: 50%;
+}
+
+/* Экран входа: бейдж крупно, по центру, с бирюзовым свечением. */
+.auth-brand-lg {
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-top: 4px;
+  font-size: 1.35rem;
+  text-align: center;
+}
+
+.auth-brand-lg svg {
+  filter: drop-shadow(0 8px 22px rgba(34, 211, 238, 0.28));
+}
+
+/* Подпись под бейджем на экране входа: «Аренда техники в Казахстане». */
+.brand-tagline {
+  display: block;
+  margin-top: -6px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted, #64748b);
+}

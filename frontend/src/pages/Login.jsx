@@ -230,11 +230,12 @@ export default function Login() {
       <div className="auth-map-shade" aria-hidden="true" />
 
       <div className="auth-panel card glass">
-        <div className="auth-brand">
-          <BrandMark size={40} />
+        <div className="auth-brand auth-brand-lg">
+          <BrandMark size={76} />
           <span className="brand-text">
             AutoRent <b>KZ</b>
           </span>
+          <span className="brand-tagline">{t('brand.tagline')}</span>
         </div>
 
         {step !== 'password' && (

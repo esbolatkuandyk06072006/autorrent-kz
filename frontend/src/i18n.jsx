@@ -27,6 +27,7 @@ const ru = {
   'auth.login': 'Войти',
   'auth.register': 'Регистрация',
   'auth.logout': 'Выйти',
+  'brand.tagline': 'Аренда техники в Казахстане',
 
   'footer.project': 'учебный проект',
   'footer.apiDocs': 'API-документация',
@@ -321,6 +322,7 @@ const kz = {
   'auth.login': 'Кіру',
   'auth.register': 'Тіркелу',
   'auth.logout': 'Шығу',
+  'brand.tagline': 'Қазақстандағы техника жалдау',
 
   'footer.project': 'оқу жобасы',
   'footer.apiDocs': 'API құжаттамасы',
@@ -615,6 +617,7 @@ const en = {
   'auth.login': 'Sign in',
   'auth.register': 'Sign up',
   'auth.logout': 'Sign out',
+  'brand.tagline': 'Equipment rental in Kazakhstan',
 
   'footer.project': 'student project',
   'footer.apiDocs': 'API documentation',
