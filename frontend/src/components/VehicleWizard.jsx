@@ -94,6 +94,7 @@ export default function VehicleWizard({ open, canCreate, onClose }) {
   const [files, setFiles] = useState([]) // [{ file, url }] — превью до публикации
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(null)
+  const [published, setPublished] = useState(null) // { pending } — экран успеха после публикации
 
   const dialogRef = useRef(null)
 
@@ -109,6 +110,7 @@ export default function VehicleWizard({ open, canCreate, onClose }) {
     setErrors({})
     setError(null)
     setBusy(false)
+    setPublished(null)
     const timer = setTimeout(() => dialogRef.current?.focus(), 120)
     return () => clearTimeout(timer)
   }, [open])
@@ -251,8 +253,14 @@ export default function VehicleWizard({ open, canCreate, onClose }) {
         await apiUpload(`/api/v1/vehicles/${created.id}/images`, files.map((f) => f.file))
       }
       dropPreviews()
-      onClose()
-      navigate(`/cars/${created.id}`)
+      if (created?.status === 'PENDING') {
+        // Заявка владельца ушла на модерацию — показываем экран успеха
+        // вместо карточки (она скрыта от каталога до одобрения админом).
+        setPublished({ pending: true })
+      } else {
+        onClose()
+        navigate(`/cars/${created.id}`)
+      }
     } catch (err) {
       if (err.fieldErrors) {
         const fieldErrors = {}
@@ -336,6 +344,20 @@ export default function VehicleWizard({ open, canCreate, onClose }) {
               <Link className={isAuth ? 'btn btn-primary' : 'btn btn-ghost'} to="/register" onClick={onClose}>
                 {t('wizard.registerOwner')}
               </Link>
+            </div>
+          </div>
+        ) : published ? (
+          /* --- Заявка отправлена на модерацию --- */
+          <div className="wizard-gate wizard-published">
+            <span className="wizard-gate-ring wizard-published-ring" aria-hidden="true">
+              <IconCheck />
+            </span>
+            <h3>{t('wizard.pendingTitle')}</h3>
+            <p>{t('wizard.pendingText')}</p>
+            <div className="wizard-gate-actions">
+              <button type="button" className="btn btn-primary" onClick={onClose}>
+                {t('wizard.done')}
+              </button>
             </div>
           </div>
         ) : (

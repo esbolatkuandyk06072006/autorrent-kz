@@ -176,6 +176,8 @@ class VehicleImageAccessTest {
                 .andExpect(jsonPath("$.id").exists())
                 .andExpect(jsonPath("$.noDeposit").value(true))
                 .andExpect(jsonPath("$.deliveryAvailable").value(true))
+                // Заявка владельца уходит на модерацию, а не сразу в каталог.
+                .andExpect(jsonPath("$.status").value("PENDING"))
                 .andReturn();
 
         assertThat(result.getResponse().getContentAsString()).contains("IMGTEST3");

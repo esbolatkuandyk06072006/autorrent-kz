@@ -96,22 +96,34 @@ public class VehicleService {
     /**
      * Техника владельца (роль OWNER) или вся техника (админ). Отличается от
      * каталога тем, что включает технику в любом статусе — владелец должен
-     * видеть и свою архивированную технику.
+     * видеть и свою архивированную технику, а админ — заявки на модерации.
+     * Опциональный фильтр по статусу (например, только PENDING).
      */
     @Transactional(readOnly = true)
-    public PageResponse<VehicleResponse> getMy(CustomUserDetails principal, Pageable pageable) {
+    public PageResponse<VehicleResponse> getMy(CustomUserDetails principal,
+                                               VehicleStatus status,
+                                               Pageable pageable) {
         if (principal.getRole() != Role.ADMIN && principal.getRole() != Role.OWNER) {
             throw new ForbiddenException("Only owners and admins can view their vehicles");
         }
         Page<Vehicle> page = principal.getRole() == Role.ADMIN
-                ? vehicleRepository.findAll(pageable)
-                : vehicleRepository.findByOwnerIdOrderByCreatedAtDesc(principal.getId(), pageable);
+                ? (status != null
+                        ? vehicleRepository.findAllByStatus(status, pageable)
+                        : vehicleRepository.findAll(pageable))
+                : (status != null
+                        ? vehicleRepository.findByOwnerIdAndStatusOrderByCreatedAtDesc(principal.getId(), status, pageable)
+                        : vehicleRepository.findByOwnerIdOrderByCreatedAtDesc(principal.getId(), pageable));
         return PageResponse.from(page.map(DtoMapper::toVehicleResponse));
     }
 
     @Transactional(readOnly = true)
-    public VehicleResponse getById(Long id) {
+    public VehicleResponse getById(Long id, CustomUserDetails principal) {
         Vehicle vehicle = getVehicle(id);
+        // Неопубликованная техника (заявка на модерации или отклонена) видна
+        // только владельцу и админу — посторонним как «не найдено».
+        if (vehicle.getStatus() == VehicleStatus.PENDING || vehicle.getStatus() == VehicleStatus.REJECTED) {
+            checkModerationViewAccess(vehicle, principal);
+        }
         Double averageRating = reviewRepository.averageRating(id, ReviewStatus.VISIBLE);
         long reviewCount = reviewRepository.countByReservationVehicleIdAndStatus(id, ReviewStatus.VISIBLE);
         return DtoMapper.toVehicleResponse(vehicle, averageRating, reviewCount);
@@ -190,7 +202,9 @@ public class VehicleService {
                 // Владелец — текущий пользователь (OWNER); у админа техника
                 // может быть без владельца — ей управляет платформа.
                 .owner(resolveOwner(principal))
-                .status(VehicleStatus.ACTIVE)
+                // Модерация: заявка владельца ждёт проверки админа (PENDING),
+                // техника, добавленная админом, публикуется сразу.
+                .status(resolveInitialStatus(principal))
                 .description(request.description())
                 // Шаг 7: точка выдачи (адрес, координаты, подсказка) — опционально.
                 .pickupAddress(trimToNull(request.pickupAddress()))
@@ -263,6 +277,11 @@ public class VehicleService {
     public VehicleResponse updateStatus(Long id, VehicleStatus status, CustomUserDetails principal) {
         Vehicle vehicle = getVehicle(id);
         checkManageAccess(vehicle, principal);
+        // Модерация заявки (PENDING → ACTIVE/REJECTED) — только админ;
+        // владелец управляет статусами своей уже опубликованной техники.
+        if (vehicle.getStatus() == VehicleStatus.PENDING && principal.getRole() != Role.ADMIN) {
+            throw new ForbiddenException("Only an admin can approve or reject a pending vehicle");
+        }
         if (status != VehicleStatus.ACTIVE
                 && reservationRepository.existsByVehicleIdAndStatusIn(id, BookingRules.ACTIVE_STATUSES)) {
             throw new ConflictException("Vehicle has active reservations and cannot be moved to " + status);
@@ -312,6 +331,29 @@ public class VehicleService {
             return null;
         }
         return userRepository.findById(principal.getId()).orElse(null);
+    }
+
+    /** Статус новой техники: заявка владельца — на модерацию, техника админа — сразу в каталоге. */
+    private VehicleStatus resolveInitialStatus(CustomUserDetails principal) {
+        return principal != null && principal.getRole() == Role.OWNER
+                ? VehicleStatus.PENDING
+                : VehicleStatus.ACTIVE;
+    }
+
+    /**
+     * Просмотр неопубликованной техники (PENDING / REJECTED): разрешаем
+     * админу и владельцу заявки, всем остальным — «не найдено», чтобы
+     * не раскрывать существование заявки.
+     */
+    private void checkModerationViewAccess(Vehicle vehicle, CustomUserDetails principal) {
+        boolean allowed = principal != null
+                && (principal.getRole() == Role.ADMIN
+                || (principal.getRole() == Role.OWNER
+                && vehicle.getOwner() != null
+                && vehicle.getOwner().getId().equals(principal.getId())));
+        if (!allowed) {
+            throw new NotFoundException("Vehicle not found: " + vehicle.getId());
+        }
     }
 
     /** Тип: из запроса, иначе выводится из категории. */

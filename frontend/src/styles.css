@@ -1169,6 +1169,7 @@ a {
 
 .badge-cancelled,
 .badge-archived,
+.badge-rejected,
 .badge-hidden {
   background: var(--danger-soft);
   color: var(--danger);
@@ -5053,4 +5054,110 @@ body.wizard-open {
   .wizard-type-cards {
     gap: 8px;
   }
+}
+
+/* ===================== Модерация заявок владельцев ===================== */
+.moderation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.moderation-card {
+  display: grid;
+  grid-template-columns: 220px 1fr auto;
+  gap: 16px;
+  align-items: start;
+  padding: 16px;
+}
+
+.moderation-photo .car-image,
+.moderation-photo svg {
+  width: 100%;
+  border-radius: var(--radius);
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.moderation-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.moderation-title h3 {
+  margin: 0;
+  font-size: 16.5px;
+}
+
+.moderation-plate {
+  margin: 6px 0 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.plate-code {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  color: var(--text);
+}
+
+.moderation-specs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.moderation-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.moderation-desc {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.moderation-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 150px;
+}
+
+.moderation-subtitle {
+  margin: 26px 0 12px;
+  font-size: 16px;
+}
+
+@media (max-width: 720px) {
+  .moderation-card {
+    grid-template-columns: 1fr;
+  }
+
+  .moderation-photo .car-image,
+  .moderation-photo svg {
+    max-height: 220px;
+  }
+
+  .moderation-actions {
+    flex-direction: row;
+  }
+}
+
+/* Экран успеха мастера: заявка на модерации. */
+.wizard-published-ring {
+  border-style: solid;
+  border-color: var(--success);
+  background: var(--success-soft);
+  color: var(--success);
 }

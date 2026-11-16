@@ -7,6 +7,7 @@ import kz.autorrent.dto.vehicle.VehicleResponse;
 import kz.autorrent.dto.vehicle.VehicleStatusRequest;
 import kz.autorrent.dto.common.PageResponse;
 import kz.autorrent.entity.enums.VehicleCategory;
+import kz.autorrent.entity.enums.VehicleStatus;
 import kz.autorrent.entity.enums.VehicleType;
 import kz.autorrent.security.CustomUserDetails;
 import kz.autorrent.service.VehicleService;
@@ -86,11 +87,12 @@ public class VehicleController {
     @PreAuthorize("hasAnyRole('ADMIN', 'OWNER')")
     public PageResponse<VehicleResponse> myVehicles(
             @AuthenticationPrincipal CustomUserDetails principal,
+            @RequestParam(required = false) VehicleStatus status,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size,
             @RequestParam(defaultValue = "createdAt") String sortBy,
             @RequestParam(defaultValue = "desc") String direction) {
-        return vehicleService.getMy(principal, PageRequestFactory.cars(page, size, sortBy, direction));
+        return vehicleService.getMy(principal, status, PageRequestFactory.cars(page, size, sortBy, direction));
     }
 
     /**
@@ -121,8 +123,9 @@ public class VehicleController {
     }
 
     @GetMapping("/{id}")
-    public VehicleResponse getById(@PathVariable Long id) {
-        return vehicleService.getById(id);
+    public VehicleResponse getById(@AuthenticationPrincipal CustomUserDetails principal,
+                                   @PathVariable Long id) {
+        return vehicleService.getById(id, principal);
     }
 
     @PostMapping

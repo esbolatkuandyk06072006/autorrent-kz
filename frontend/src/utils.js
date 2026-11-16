@@ -51,7 +51,9 @@ export const FUEL_LABELS = {
 export const CAR_STATUS_LABELS = {
   ACTIVE: 'Активен',
   MAINTENANCE: 'На обслуживании',
-  ARCHIVED: 'Архив'
+  ARCHIVED: 'Архив',
+  PENDING: 'На модерации',
+  REJECTED: 'Отклонено'
 }
 
 export const RESERVATION_STATUS_LABELS = {

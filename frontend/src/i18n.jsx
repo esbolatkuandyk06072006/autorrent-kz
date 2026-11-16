@@ -296,7 +296,10 @@ const ru = {
   'wizard.userTitle': 'Сдача техники — для владельцев',
   'wizard.userText': 'Публиковать технику могут аккаунты с ролью «владелец». Создайте отдельный аккаунт владельца — это быстро.',
   'wizard.login': 'Войти',
-  'wizard.registerOwner': 'Зарегистрироваться владельцем'
+  'wizard.registerOwner': 'Зарегистрироваться владельцем',
+  'wizard.pendingTitle': 'Заявка отправлена на модерацию',
+  'wizard.pendingText': 'Администратор проверит госномер, фото и характеристики — и техника сразу появится в общем каталоге.',
+  'wizard.done': 'Отлично'
 }
 
 const kz = {
@@ -587,7 +590,10 @@ const kz = {
   'wizard.userTitle': 'Техника тапсыру — иегерлерге арналған',
   'wizard.userText': 'Техниканы «иегер» рөлі бар аккаунттар жариялай алады. Бөлек иегер аккаунтын жасаңыз — бұл жылдам.',
   'wizard.login': 'Кіру',
-  'wizard.registerOwner': 'Иегер ретінде тіркелу'
+  'wizard.registerOwner': 'Иегер ретінде тіркелу',
+  'wizard.pendingTitle': 'Өтініш тексеруге жіберілді',
+  'wizard.pendingText': 'Әкімші мемлекеттік нөмірді, фотосуреттер мен сипаттамаларды тексеріп, техника жалпы каталогта бірден пайда болады.',
+  'wizard.done': 'Тамаша'
 }
 
 const en = {
@@ -877,7 +883,10 @@ const en = {
   'wizard.userTitle': 'Listing vehicles is for owners',
   'wizard.userText': 'Only owner accounts can publish vehicles. Create a separate owner account — it is quick.',
   'wizard.login': 'Sign in',
-  'wizard.registerOwner': 'Register as an owner'
+  'wizard.registerOwner': 'Register as an owner',
+  'wizard.pendingTitle': 'Submission sent for review',
+  'wizard.pendingText': 'An administrator will check the license plate, photos and specs — then the vehicle will appear in the public catalog.',
+  'wizard.done': 'Done'
 }
 
 const DICTS = { ru, kz, en }

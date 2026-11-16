@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
-import { NavLink, Route, Routes } from 'react-router-dom'
+import { NavLink, Navigate, Route, Routes } from 'react-router-dom'
 import { apiGet, apiPost, apiPut, apiPatch, apiDelete, apiUpload } from '../../api.js'
 import { Alert, EmptyState, Modal, Pagination, Spinner, StatusBadge } from '../../components/ui.jsx'
+import CarImage from '../../components/CarImage.jsx'
 import { useAuth } from '../../AuthContext.jsx'
 import {
   IconCalendar,
@@ -65,16 +66,187 @@ export default function AdminPanel() {
         <NavLink to="/admin" end>
           Автомобили
         </NavLink>
+        {/* Модерация заявок владельцев — только у админа. */}
+        {isAdmin && <NavLink to="/admin/moderation">Модерация</NavLink>}
         <NavLink to="/admin/reservations">Брони</NavLink>
         {/* Модерация отзывов — только у админа. */}
         {isAdmin && <NavLink to="/admin/reviews">Отзывы</NavLink>}
       </nav>
       <Routes>
         <Route index element={<AdminCars />} />
+        <Route path="moderation" element={isAdmin ? <AdminModeration /> : <Navigate to="/admin" replace />} />
         <Route path="reservations" element={<AdminReservations />} />
         {isAdmin && <Route path="reviews" element={<AdminReviews />} />}
       </Routes>
     </div>
+  )
+}
+
+/* ---------------- Модерация заявок владельцев ---------------- */
+
+/**
+ * Заявки на модерации (статус PENDING): фото, госномер, характеристики
+ * и владелец. «Одобрить» → техника сразу ACTIVE и появляется в общем
+ * каталоге; «Отклонить» → REJECTED (заявка остаётся видимой владельцу).
+ */
+function AdminModeration() {
+  const [pending, setPending] = useState(null)
+  const [rejected, setRejected] = useState(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
+  const [message, setMessage] = useState(null)
+  const [busyId, setBusyId] = useState(null)
+
+  const load = useCallback(async () => {
+    setLoading(true)
+    setError(null)
+    try {
+      const [pend, rej] = await Promise.all([
+        apiGet('/api/v1/vehicles/mine', { status: 'PENDING', size: 50, sortBy: 'createdAt', direction: 'asc' }),
+        apiGet('/api/v1/vehicles/mine', { status: 'REJECTED', size: 20, sortBy: 'createdAt', direction: 'desc' })
+      ])
+      setPending(pend)
+      setRejected(rej)
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setLoading(false)
+    }
+  }, [])
+
+  useEffect(() => {
+    load()
+  }, [load])
+
+  const decide = async (car, status) => {
+    setBusyId(car.id)
+    setMessage(null)
+    try {
+      await apiPatch(`/api/v1/vehicles/${car.id}/status`, { status })
+      setMessage({
+        kind: 'success',
+        text: status === 'ACTIVE'
+          ? `«${car.brand} ${car.model}» одобрена и появилась в каталоге.`
+          : `«${car.brand} ${car.model}» отклонена.`
+      })
+      load()
+    } catch (err) {
+      setMessage({ kind: 'error', text: err.message })
+    } finally {
+      setBusyId(null)
+    }
+  }
+
+  return (
+    <>
+      <Alert kind={message?.kind}>{message?.text}</Alert>
+      <Alert>{error}</Alert>
+      {loading && <Spinner label="Загружаем заявки…" />}
+
+      {!loading && pending && pending.content.length === 0 && (
+        <EmptyState
+          icon={<IconCheck size={44} />}
+          title="Новых заявок нет"
+          hint="Заявки владельцев из мастера «Сдать технику в аренду» появятся здесь."
+        />
+      )}
+
+      {!loading && pending && pending.content.length > 0 && (
+        <div className="moderation-list">
+          {pending.content.map((car) => (
+            <article key={car.id} className="card moderation-card">
+              <div className="moderation-photo">
+                <CarImage car={car} big eager />
+              </div>
+              <div className="moderation-info">
+                <div className="moderation-title">
+                  <h3>
+                    {car.brand} {car.model} <span className="muted">({car.year})</span>
+                  </h3>
+                  <StatusBadge value={car.status} labels={CAR_STATUS_LABELS} />
+                </div>
+                <p className="moderation-plate">
+                  Госномер: <b className="plate-code">{car.licensePlate}</b>
+                </p>
+                <ul className="moderation-specs">
+                  <li>{VEHICLE_TYPE_LABELS[car.type]} · {CATEGORY_LABELS[car.category]}</li>
+                  <li>{TRANSMISSION_LABELS[car.transmission]} · {FUEL_LABELS[car.fuelType]}</li>
+                  <li>{car.city} · {money(car.pricePerDay)}/сутки</li>
+                  {car.ownerName && <li>Владелец: {car.ownerName}</li>}
+                  {car.noDeposit && <li>Без залога</li>}
+                  {car.deliveryAvailable && <li>Доставка</li>}
+                  {car.withOperator && <li>С водителем{car.operatorPricePerDay ? ` (+${money(car.operatorPricePerDay)})` : ''}</li>}
+                </ul>
+                {Array.isArray(car.tags) && car.tags.length > 0 && (
+                  <div className="moderation-tags">
+                    {car.tags.map((tag) => (
+                      <span key={tag} className="badge badge-soft">{TAG_LABELS[tag] || tag}</span>
+                    ))}
+                  </div>
+                )}
+                {car.description && <p className="moderation-desc">{car.description}</p>}
+              </div>
+              <div className="moderation-actions">
+                <button
+                  className="btn btn-primary"
+                  disabled={busyId === car.id}
+                  onClick={() => decide(car, 'ACTIVE')}
+                >
+                  <IconCheck size={16} /> Одобрить
+                </button>
+                <button
+                  className="btn btn-danger"
+                  disabled={busyId === car.id}
+                  onClick={() => decide(car, 'REJECTED')}
+                >
+                  <IconClose size={16} /> Отклонить
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+
+      {!loading && rejected && rejected.content.length > 0 && (
+        <>
+          <h2 className="moderation-subtitle">Отклонённые заявки</h2>
+          <div className="table-wrap">
+            <table className="table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Автомобиль</th>
+                  <th>Номер</th>
+                  <th>Город</th>
+                  <th>Владелец</th>
+                  <th>Действия</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rejected.content.map((car) => (
+                  <tr key={car.id}>
+                    <td>{car.id}</td>
+                    <td>{car.brand} {car.model}</td>
+                    <td>{car.licensePlate}</td>
+                    <td>{car.city}</td>
+                    <td>{car.ownerName || '—'}</td>
+                    <td className="table-actions">
+                      <button
+                        className="btn btn-ghost btn-sm"
+                        disabled={busyId === car.id}
+                        onClick={() => decide(car, 'ACTIVE')}
+                      >
+                        Одобрить
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
+    </>
   )
 }
 
@@ -284,7 +456,10 @@ function AdminCars() {
                       <button className="btn btn-ghost btn-sm" onClick={() => openEdit(car)} title="Редактировать">
                         <IconPencil size={15} />
                       </button>
-                      {car.status !== 'ACTIVE' && (
+                      {/* Активировать: админ — любую (в т.ч. одобрить заявку),
+                          владелец — только свою снятую с публикации технику
+                          (заявки PENDING/REJECTED одобряет только админ). */}
+                      {car.status !== 'ACTIVE' && (isAdmin || car.status === 'MAINTENANCE' || car.status === 'ARCHIVED') && (
                         <button className="btn btn-ghost btn-sm" onClick={() => changeStatus(car, 'ACTIVE')}>
                           Активировать
                         </button>

@@ -33,6 +33,12 @@ public interface VehicleRepository extends JpaRepository<Vehicle, Long> {
     /** Техника владельца (роль OWNER) — включая неактивную, для панели владельца. */
     Page<Vehicle> findByOwnerIdOrderByCreatedAtDesc(Long ownerId, Pageable pageable);
 
+    /** Техника владельца в конкретном статусе (например, заявки на модерации). */
+    Page<Vehicle> findByOwnerIdAndStatusOrderByCreatedAtDesc(Long ownerId, VehicleStatus status, Pageable pageable);
+
+    /** Вся техника платформы в конкретном статусе (админ): заявки на модерации, архив и т.д. */
+    Page<Vehicle> findAllByStatus(VehicleStatus status, Pageable pageable);
+
     /**
      * Каталог с фильтрами. Все параметры опциональны: null — «не фильтровать».
      * type — группа (легковые/грузовые/спецтехника), category — подкатегория,
