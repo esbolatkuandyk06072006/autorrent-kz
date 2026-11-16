@@ -68,6 +68,7 @@ public class SecurityConfig {
                                 "/cars", "/cars/**",
                                 "/login", "/register", "/welcome", "/kyc",
                                 "/favorites", "/compare", "/assistant", "/routes",
+                                "/install",
                                 "/my-reservations", "/profile",
                                 "/business",
                                 "/admin", "/admin/**").permitAll()

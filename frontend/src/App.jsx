@@ -16,6 +16,7 @@ import Favorites from './pages/Favorites.jsx'
 import Compare from './pages/Compare.jsx'
 import Assistant from './pages/Assistant.jsx'
 import RoutesPage from './pages/Routes.jsx'
+import Install from './pages/Install.jsx'
 import Business from './pages/Business.jsx'
 import AdminPanel from './pages/admin/AdminPanel.jsx'
 import { IconRoutes } from './components/icons.jsx'
@@ -71,6 +72,8 @@ export default function App() {
               <Route path="/compare" element={<Compare />} />
               <Route path="/assistant" element={<Assistant />} />
               <Route path="/routes" element={<RoutesPage />} />
+              {/* Инфографика: как установить приложение на ноутбук и смартфон. */}
+              <Route path="/install" element={<Install />} />
               <Route
                 path="/business"
                 element={
@@ -114,6 +117,7 @@ export default function App() {
         <div className="container footer-inner">
           <span>© 2026 AutoRent KZ · {t('footer.project')}</span>
           <span>
+            <Link to="/install">{t('nav.install')}</Link> ·{' '}
             {t('footer.apiDocs')}: <a href="/swagger-ui.html">Swagger UI</a>
           </span>
         </div>

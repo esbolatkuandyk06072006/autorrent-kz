@@ -492,6 +492,46 @@ export const IconRestore = (p) => (
   </Svg>
 )
 
+/* ---------- Установка приложения (инфографика PWA) ---------- */
+
+export const IconLaptop = (p) => (
+  <Svg {...p}>
+    <rect x="4.5" y="5" width="15" height="10" rx="1.6" />
+    <path d="M2.5 18.5h19M9 18.5v-1.2M15 18.5v-1.2" />
+  </Svg>
+)
+
+export const IconWifi = (p) => (
+  <Svg {...p}>
+    <path d="M4 9.5a12 12 0 0 1 16 0" />
+    <path d="M7 13a8 8 0 0 1 10 0" />
+    <path d="M10 16.4a4 4 0 0 1 4 0" />
+    <circle cx="12" cy="19.2" r="1" fill="currentColor" stroke="none" />
+  </Svg>
+)
+
+export const IconInstall = (p) => (
+  <Svg {...p}>
+    <path d="M12 3.5v10M8.5 10 12 13.5 15.5 10" />
+    <path d="M4.5 15.5v3a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3" />
+  </Svg>
+)
+
+export const IconShare = (p) => (
+  <Svg {...p}>
+    <path d="M8 7.5H6.5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2H16" />
+    <path d="M12 14.5V3.5M8.5 6.5 12 3l3.5 3.5" />
+  </Svg>
+)
+
+export const IconDots = (p) => (
+  <Svg {...p}>
+    <circle cx="5" cy="12" r="1.1" fill="currentColor" stroke="none" />
+    <circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none" />
+    <circle cx="19" cy="12" r="1.1" fill="currentColor" stroke="none" />
+  </Svg>
+)
+
 export const IconUser = (p) => (
   <Svg {...p}>
     <circle cx="12" cy="8" r="3.6" />

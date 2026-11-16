@@ -17,6 +17,7 @@ import {
   IconCompare,
   IconGlobe,
   IconHeart,
+  IconInstall,
   IconLogout,
   IconMenu,
   IconMoon,
@@ -36,7 +37,8 @@ const NAV_ICONS = {
   myReservations: IconCalendar,
   admin: IconAdmin,
   myVehicles: IconAdmin,
-  profile: IconUser
+  profile: IconUser,
+  install: IconInstall
 }
 
 const LANGS = [
@@ -283,6 +285,13 @@ export default function Header() {
                     renderLink(item, i + mainItems.length + collectionItems.length)
                   )}
                 </>
+              )}
+
+              {/* Инфографика установки приложения на ноутбук и смартфон. */}
+              <p className="drawer-section-title">{t('menu.install')}</p>
+              {renderLink(
+                { key: 'install', to: '/install' },
+                mainItems.length + collectionItems.length + accountItems.length
               )}
             </nav>
 

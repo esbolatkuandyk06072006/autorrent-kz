@@ -23,6 +23,7 @@ public class SpaForwardController {
             "/compare",
             "/assistant",
             "/routes",
+            "/install",
             "/my-reservations",
             "/profile",
             "/business",

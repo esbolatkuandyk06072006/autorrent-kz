@@ -5195,3 +5195,209 @@ body.wizard-open {
   text-transform: uppercase;
   color: var(--muted, #64748b);
 }
+
+/* ================== Установка приложения (инфографика PWA) ================== */
+
+.install-page {
+  max-width: 1080px;
+}
+
+.install-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.install-hero h1 {
+  font-size: clamp(1.35rem, 3vw, 1.9rem);
+  margin: 6px 0 0;
+}
+
+.install-hero .muted {
+  max-width: 560px;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.install-hero svg {
+  filter: drop-shadow(0 6px 16px rgba(34, 211, 238, 0.25));
+}
+
+/* Две стеклянные карточки: ноутбук и смартфон. */
+.install-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 18px;
+}
+
+.install-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px;
+  border-radius: 20px;
+}
+
+.install-card-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Плашка устройства: фирменный градиент + свечение. */
+.install-device {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+  flex-shrink: 0;
+}
+
+.install-device-teal {
+  background: linear-gradient(135deg, #14b8a6, #0f766e);
+  box-shadow: 0 8px 20px rgba(20, 184, 166, 0.35);
+}
+
+.install-card-title h2 {
+  margin: 0;
+  font-size: 1.08rem;
+}
+
+.install-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Шаги: круглые номера с бирюзово-синим градиентом. */
+.install-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.install-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.step-num {
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #22d3ee, #2563eb);
+  box-shadow: 0 3px 9px rgba(37, 99, 235, 0.35);
+  margin-top: 1px;
+}
+
+.install-steps p {
+  margin: 2px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.step-body {
+  min-width: 0;
+}
+
+.step-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 7px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.step-icons i {
+  font-style: normal;
+  opacity: 0.5;
+}
+
+/* Подсказка под шагами. */
+.install-hint {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 13px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  background: rgba(148, 163, 184, 0.1);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.install-hint svg {
+  color: #14b8a6;
+  flex-shrink: 0;
+}
+
+/* Адрес приложения с кнопкой копирования. */
+.install-address {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  margin-top: 18px;
+}
+
+.install-address-label {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.install-address code {
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: 0.92rem;
+  padding: 8px 13px;
+  border-radius: 10px;
+  background: rgba(148, 163, 184, 0.12);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  overflow-wrap: anywhere;
+}
+
+.install-address .btn {
+  margin-left: auto;
+}
+
+.install-note {
+  text-align: center;
+  margin: 16px auto 0;
+  max-width: 640px;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 720px) {
+  .install-card {
+    padding: 18px;
+  }
+
+  .install-address .btn {
+    margin-left: 0;
+    width: 100%;
+  }
+}
