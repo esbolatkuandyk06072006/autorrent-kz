@@ -47,6 +47,9 @@ const ru = {
   'install.copy': 'Скопировать',
   'install.copied': 'Скопировано',
   'install.note': 'Иконка AutoRent KZ появится на рабочем столе или экране «Домой» — запускайте сервис одним касанием.',
+  'install.installApp': 'Установить AutoRent KZ',
+  'install.installed': 'Приложение установлено',
+  'install.availableMenu': 'Или установите через меню браузера: значок «Установить» рядом с адресной строкой',
 
   'footer.project': 'учебный проект',
   'footer.apiDocs': 'API-документация',
@@ -361,6 +364,9 @@ const kz = {
   'install.copy': 'Көшіру',
   'install.copied': 'Көшірілді',
   'install.note': 'AutoRent KZ таңбашасы жұмыс үстелінде немесе «Үй экранында» пайда болады — бір түртіп ашыңыз.',
+  'install.installApp': 'AutoRent KZ-ді орнату',
+  'install.installed': 'Қосымша орнатылды',
+  'install.availableMenu': 'Немесе браузер мәзірі арқылы орнатыңыз: адрес жолының жанындағы «Орнату» белгішесі',
 
   'footer.project': 'оқу жобасы',
   'footer.apiDocs': 'API құжаттамасы',
@@ -675,6 +681,9 @@ const en = {
   'install.copy': 'Copy',
   'install.copied': 'Copied',
   'install.note': 'The AutoRent KZ icon will appear on your desktop or Home screen — launch the service with one tap.',
+  'install.installApp': 'Install AutoRent KZ',
+  'install.installed': 'App installed',
+  'install.availableMenu': 'Or install from the browser menu: the Install icon next to the address bar',
 
   'footer.project': 'student project',
   'footer.apiDocs': 'API documentation',

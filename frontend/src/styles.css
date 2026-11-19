@@ -5401,3 +5401,53 @@ body.wizard-open {
     width: 100%;
   }
 }
+
+/* Кнопка нативной установки PWA и состояния рядом с заголовком. */
+.install-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 26px;
+  border-radius: 14px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  margin-top: 12px;
+  color: #fff;
+  background: linear-gradient(135deg, #22d3ee, #2563eb);
+  border: none;
+  box-shadow: 0 10px 26px rgba(37, 99, 235, 0.4);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.install-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(37, 99, 235, 0.5);
+}
+
+.install-installed {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #0f766e;
+  background: rgba(20, 184, 166, 0.14);
+  border: 1px solid rgba(20, 184, 166, 0.35);
+}
+
+.install-installed svg {
+  color: #14b8a6;
+}
+
+.install-cta-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 0.86rem;
+  color: var(--muted);
+  text-align: left;
+}

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from '../i18n.jsx'
 import {
   BrandMark,
@@ -20,12 +20,60 @@ import {
  * с ноутбука — это http://localhost:8080, когда со смартфона по
  * локальной сети — http://<IP-ноутбука>:8080, то есть ровно тот адрес,
  * который нужно открыть на втором устройстве.
+ *
+ * Плюс настоящая PWA-установка: страница ловит beforeinstallprompt
+ * (браузер готов установить — манифест и сервис-воркер на месте) и
+ * кнопка «Установить» вызывает нативный диалог установки. Если
+ * приложение уже запущено в режиме standalone — показывается отметка
+ * «установлено».
  */
 export default function Install() {
   const { t } = useTranslation()
   const url = window.location.origin
   const [copied, setCopied] = useState(false)
   const timerRef = useRef(null)
+
+  // Нативный диалог установки: событие приходит от Chrome/Edge/Android.
+  const deferredRef = useRef(null)
+  const [canInstall, setCanInstall] = useState(false)
+  const [installed, setInstalled] = useState(false)
+
+  useEffect(() => {
+    const standalone =
+      window.matchMedia('(display-mode: standalone)').matches ||
+      window.navigator.standalone === true
+    if (standalone) setInstalled(true)
+
+    const onBeforeInstall = (event) => {
+      event.preventDefault()
+      deferredRef.current = event
+      setCanInstall(true)
+    }
+    const onInstalled = () => {
+      setInstalled(true)
+      setCanInstall(false)
+      deferredRef.current = null
+    }
+    window.addEventListener('beforeinstallprompt', onBeforeInstall)
+    window.addEventListener('appinstalled', onInstalled)
+    return () => {
+      window.removeEventListener('beforeinstallprompt', onBeforeInstall)
+      window.removeEventListener('appinstalled', onInstalled)
+    }
+  }, [])
+
+  const install = async () => {
+    const event = deferredRef.current
+    if (!event) return
+    event.prompt()
+    try {
+      await event.userChoice // Chrome скрывает событие после выбора пользователя
+    } catch {
+      /* пользователь закрыл диалог — оставляем кнопку */
+    }
+    deferredRef.current = null
+    setCanInstall(false)
+  }
 
   const copy = async () => {
     try {
@@ -52,6 +100,21 @@ export default function Install() {
         <BrandMark size={46} />
         <h1>{t('install.title')}</h1>
         <p className="muted">{t('install.subtitle')}</p>
+
+        {/* Нативная установка PWA: одна кнопка — диалог браузера. */}
+        {installed ? (
+          <p className="install-installed">
+            <IconCheck size={16} /> {t('install.installed')}
+          </p>
+        ) : canInstall ? (
+          <button type="button" className="btn btn-primary install-cta" onClick={install}>
+            <IconInstall size={17} /> {t('install.installApp')}
+          </button>
+        ) : (
+          <p className="install-cta-hint">
+            <IconDots size={15} /> {t('install.availableMenu')}
+          </p>
+        )}
       </div>
 
       <div className="install-grid">
