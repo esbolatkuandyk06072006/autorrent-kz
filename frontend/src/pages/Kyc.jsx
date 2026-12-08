@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { apiUploadSingle } from '../api.js'
+import { apiUploadSingle, apiUrl } from '../api.js'
 import { Alert, Spinner } from '../components/ui.jsx'
 import { useTranslation } from '../i18n.jsx'
 import { clearSignup, getSignup } from '../signup.js'
@@ -126,7 +126,7 @@ export default function Kyc() {
     setError(null)
     setSubmitting(true)
     try {
-      const data = await fetch('/api/v1/auth/signup', {
+      const data = await fetch(apiUrl('/api/v1/auth/signup'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

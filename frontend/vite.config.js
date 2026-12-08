@@ -2,8 +2,13 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
 // Dev server proxies API calls to the Spring Boot backend.
-// Production build is written straight into the backend static resources,
-// so the single Spring Boot app serves both the API and the SPA.
+// On Vercel (VERCEL=1), build into `dist` where Vercel expects static output.
+// Locally / in Docker, build straight into backend static resources so Spring Boot
+// serves both the API and the SPA from a single app.
+const isVercel = Boolean(process.env.VERCEL)
+const outDir =
+  process.env.VITE_OUT_DIR || (isVercel ? 'dist' : '../backend/src/main/resources/static')
+
 export default defineConfig({
   plugins: [react()],
   server: {
@@ -15,7 +20,7 @@ export default defineConfig({
     }
   },
   build: {
-    outDir: '../backend/src/main/resources/static',
+    outDir,
     emptyOutDir: true
   }
 })

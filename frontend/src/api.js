@@ -1,4 +1,11 @@
 const TOKEN_KEY = 'autorent_token'
+const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '')
+
+export const apiUrl = (path) => {
+  if (!path) return API_BASE || '/'
+  if (/^https?:\/\//i.test(path)) return path
+  return `${API_BASE}${path.startsWith('/') ? path : `/${path}`}`
+}
 
 export const getToken = () => localStorage.getItem(TOKEN_KEY)
 export const setToken = (token) => {
@@ -9,7 +16,7 @@ export const setToken = (token) => {
 // Universal API client: sends JSON, attaches the JWT, unwraps page responses
 // and converts backend errors into Error objects with fieldErrors.
 export async function api(path, { method = 'GET', body, params } = {}) {
-  const url = new URL(path, window.location.origin)
+  const url = new URL(apiUrl(path), window.location.origin)
   if (params) {
     for (const [key, value] of Object.entries(params)) {
       if (value !== '' && value !== null && value !== undefined) {
@@ -60,7 +67,7 @@ export async function apiDownload(path, filename) {
   const token = getToken()
   if (token) headers.Authorization = `Bearer ${token}`
 
-  const response = await fetch(path, { method: 'GET', headers })
+  const response = await fetch(apiUrl(path), { method: 'GET', headers })
   if (!response.ok) {
     const text = await response.text()
     let data = null
@@ -96,7 +103,7 @@ export async function apiUpload(path, files, opts = {}) {
   const token = opts.token || getToken()
   if (token) headers.Authorization = `Bearer ${token}`
 
-  const response = await fetch(path, { method: 'POST', headers, body: formData })
+  const response = await fetch(apiUrl(path), { method: 'POST', headers, body: formData })
   const text = await response.text()
   let data = null
   try {
@@ -124,7 +131,7 @@ export async function apiUploadSingle(path, formData, opts = {}) {
   if (token) headers.Authorization = `Bearer ${token}`
   const method = opts.method || 'POST'
 
-  const response = await fetch(path, {
+  const response = await fetch(apiUrl(path), {
     method,
     headers,
     body: method === 'POST' ? formData : undefined
@@ -154,7 +161,7 @@ export async function apiUploadForm(path, formData) {
   const token = getToken()
   if (token) headers.Authorization = `Bearer ${token}`
 
-  const response = await fetch(path, { method: 'POST', headers, body: formData })
+  const response = await fetch(apiUrl(path), { method: 'POST', headers, body: formData })
   const text = await response.text()
   let data = null
   try {

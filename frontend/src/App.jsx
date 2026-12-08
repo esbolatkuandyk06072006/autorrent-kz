@@ -20,6 +20,7 @@ import Install from './pages/Install.jsx'
 import Business from './pages/Business.jsx'
 import AdminPanel from './pages/admin/AdminPanel.jsx'
 import { IconRoutes } from './components/icons.jsx'
+import { apiUrl } from './api.js'
 
 function RequireAuth({ children, adminOnly = false, staffOnly = false }) {
   const { isAuth, isAdmin, canManageVehicles } = useAuth()
@@ -118,7 +119,7 @@ export default function App() {
           <span>© 2026 AutoRent KZ · {t('footer.project')}</span>
           <span>
             <Link to="/install">{t('nav.install')}</Link> ·{' '}
-            {t('footer.apiDocs')}: <a href="/swagger-ui.html">Swagger UI</a>
+            {t('footer.apiDocs')}: <a href={apiUrl('/swagger-ui.html')}>Swagger UI</a>
           </span>
         </div>
       </footer>
